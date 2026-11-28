@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>മുഈൻ (Mu'een) - ദർസ് വിദ്യാർത്ഥികൾക്ക് ഒരു തുണ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Noto Sans Malayalam', sans-serif;
+      background-color: #060b14;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+    .font-arabic {
+      font-family: 'Amiri', serif;
+      direction: rtl;
+      text-align: right;
+      font-size: 1.25rem;
+      line-height: 2.1;
+    }
+    /* Liquid Glass Effect */
+    .glass {
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    }
+    /* Floating Background Orbs Animation */
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(25px, -25px) scale(1.08); }
+    }
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      z-index: -1;
+      opacity: 0.35;
+      animation: float 10s ease-in-out infinite;
+    }
+    /* Smooth Fade In */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeInUp 0.45s ease-out forwards;
+    }
+    /* Custom Markdown Styling */
+    .prose-custom h1, .prose-custom h2, .prose-custom h3 {
+      color: #34d399;
+      font-weight: 700;
+      margin-top: 1rem;
+      margin-bottom: 0.5rem;
+    }
+    .prose-custom blockquote {
+      border-right: 4px solid #10b981;
+      border-left: none;
+      background: rgba(16, 185, 129, 0.08);
+      padding: 0.85rem 1rem;
+      border-radius: 0.75rem;
+      margin: 1rem 0;
+    }
+    .prose-custom ul {
+      list-style-type: disc;
+      padding-left: 1.25rem;
+      margin: 0.5rem 0;
+    }
+    .prose-custom strong {
+      color: #a7f3d0;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center px-4 py-8">
+
+  <!-- Animated Background Orbs -->
+  <div id="orb1" class="orb w-80 h-80 bg-emerald-600 top-[-60px] left-[-60px]"></div>
+  <div id="orb2" class="orb w-96 h-96 bg-teal-500 bottom-[-80px] right-[-80px]" style="animation-delay: -5s;"></div>
+
+  <!-- Header -->
+  <header class="text-center mb-8 animate-fade-in">
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-xs font-medium text-emerald-300 mb-3">
+      <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+      ദർസ് വിദ്യാർത്ഥികൾക്ക് ഒരു തുണ
+    </div>
+    <h1 class="text-4xl md:text-5xl font-bold tracking-tight bg-gradient-to-r from-emerald-300 via-teal-200 to-cyan-300 bg-clip-text text-transparent">
+      മുഈൻ • Mu'een
+    </h1>
+    <p class="text-slate-400 text-sm mt-2">കിതാബ് ഇബാറത്തുകളും സ്കൂൾ/ഡിഗ്രി പഠനസഹായിയും ഒരൊറ്റ ഇടത്ത്</p>
+  </header>
+
+  <!-- Main Container -->
+  <main class="w-full max-w-3xl glass rounded-3xl p-5 md:p-7 animate-fade-in">
+
+    <!-- Mode Switcher -->
+    <div class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-slate-900/70 border border-white/10 mb-6">
+      <button id="btnDars" onclick="switchMode('dars')"
+        class="py-3 rounded-xl font-semibold text-sm transition-all duration-300 bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow-lg">
+        📚 ദർസ് വിഭാഗം (കിതാബ്)
+      </button>
+      <button id="btnAcademic" onclick="switchMode('academic')"
+        class="py-3 rounded-xl font-semibold text-sm transition-all duration-300 text-slate-400 hover:text-white">
+        🎓 അക്കാദമിക് (7 – Degree)
+      </button>
+    </div>
+
+    <!-- Dars Options -->
+    <div id="darsOptions" class="mb-5 flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl bg-white/5 border border-white/10">
+      <div class="text-xs text-slate-300">
+        <span class="text-emerald-400 font-semibold">മദ്ഹബ്:</span> ശാഫിഈ (പ്രധാനം) & മറ്റുള്ളവ
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="px-3 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold">
+          العربية (Active)
+        </span>
+        <span class="px-3 py-1 rounded-lg bg-slate-800/80 border border-white/10 text-slate-400 text-xs flex items-center gap-1.5 cursor-not-allowed">
+          മലയാളം <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">Coming Soon</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- Academic Options (Hidden by default) -->
+    <div id="academicOptions" class="hidden mb-5 space-y-3 p-4 rounded-2xl bg-white/5 border border-white/10 animate-fade-in">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">ക്ലാസ് / ലെവൽ</label>
+          <select id="classLevel" onchange="updateAcademicFields()"
+            class="w-full bg-slate-900 border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400">
+            <option value="Class 7 to 10">Class 7 – 10 (High School)</option>
+            <option value="Plus One (+1)" selected>Plus One (+1)</option>
+            <option value="Plus Two (+2)">Plus Two (+2)</option>
+            <option value="Degree (BA / BSc / BCom)">Degree</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">ഉത്തരത്തിന്റെ മീഡിയം</label>
+          <select id="mediumSelect"
+            class="w-full bg-slate-900 border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400">
+            <option value="Malayalam">മലയാളം (Malayalam)</option>
+            <option value="English">English</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Stream & Subject (Shown for +1 / +2) -->
+      <div id="streamSection" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">സ്ട്രീം (Course)</label>
+          <select id="streamSelect" onchange="updateSubjects()"
+            class="w-full bg-slate-900 border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400">
+            <option value="Humanities">Humanities</option>
+            <option value="Commerce">Commerce</option>
+            <option value="Science">Science</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">വിഷയം (Subject)</label>
+          <select id="subjectSelect"
+            class="w-full bg-slate-900 border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400">
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Input Area -->
+    <div class="relative">
+      <textarea id="questionInput" rows="3"
+        placeholder="നിങ്ങളുടെ സംശയം ഇവിടെ ചോദിക്കാം... (ഉദാ: വുളൂഇന്റെ ഫർളുകൾ ഏതൊക്കെ?)"
+        class="w-full bg-slate-900/80 border border-white/15 rounded-2xl p-4 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400 transition-all resize-none"></textarea>
+
+      <button id="askBtn" onclick="askAI()"
+        class="mt-3 w-full py-3.5 rounded-2xl font-bold text-sm bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 transition-all duration-300 shadow-lg shadow-emerald-500/20 active:scale-[0.98]">
+        ഉത്തരം കണ്ടെത്തുക ✨
+      </button>
+    </div>
+
+    <!-- Loading Animation -->
+    <div id="loadingBox" class="hidden mt-6 p-6 rounded-2xl bg-white/5 border border-white/10 text-center animate-fade-in">
+      <div class="inline-block w-8 h-8 border-4 border-emerald-400 border-t-transparent rounded-full animate-spin mb-3"></div>
+      <p id="loadingText" class="text-sm text-emerald-300 font-medium">കിതാബുകളിൽ ഇബാറത്ത് പരിശോധിക്കുന്നു...</p>
+    </div>
+
+    <!-- Answer Box -->
+    <div id="resultBox" class="hidden mt-6 p-5 md:p-6 rounded-2xl bg-slate-900/80 border border-emerald-500/30 animate-fade-in">
+      <div class="flex items-center justify-between mb-3 pb-2 border-b border-white/10">
+        <span id="resultBadge" class="text-xs font-bold text-emerald-400">📖 കിതാബ് ഉത്തരം (العربية)</span>
+        <button onclick="copyAnswer()" class="text-xs px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-slate-300 transition">
+          കോപ്പി ചെയ്യുക
+        </button>
+      </div>
+      <div id="answerContent" class="prose-custom text-slate-200 text-sm leading-relaxed"></div>
+    </div>
+
+  </main>
+
+  <footer class="mt-8 text-xs text-slate-500 text-center">
+    Mu'een AI • ദർസ് & അക്കാദമിക് പഠന സഹായി
+  </footer>
+
+  <script>
+    let currentMode = 'dars';
+
+    const subjectsByStream = {
+      Humanities: [
+        'Arabic (Second Language)',
+        'Arabic (Optional / Main)',
+        'Islamic History & Culture',
+        'History',
+        'Sociology',
+        'Economics',
+        'Political Science',
+        'English',
+        'Malayalam',
+        'Urdu',
+        'Geography'
+      ],
+      Commerce: [
+        'Accountancy',
+        'Business Studies',
+        'Economics',
+        'Computer Application',
+        'English',
+        'Arabic (Second Language)',
+        'Malayalam'
+      ],
+      Science: [
+        'Physics',
+        'Chemistry',
+        'Biology',
+        'Mathematics',
+        'Computer Science',
+        'English',
+        'Arabic (Second Language)',
+        'Malayalam'
+      ]
+    };
+
+    function updateSubjects() {
+      const stream = document.getElementById('streamSelect').value;
+      const subjectSelect = document.getElementById('subjectSelect');
+      subjectSelect.innerHTML = '';
+      subjectsByStream[stream].forEach(sub => {
+        const opt = document.createElement('option');
+        opt.value = sub;
+        opt.textContent = sub;
+        subjectSelect.appendChild(opt);
+      });
+    }
+
+    function updateAcademicFields() {
+      const level = document.getElementById('classLevel').value;
+      const streamSection = document.getElementById('streamSection');
+      if (level.includes('Plus')) {
+        streamSection.classList.remove('hidden');
+      } else {
+        streamSection.classList.add('hidden');
+      }
+    }
+
+    function switchMode(mode) {
+      currentMode = mode;
+      const btnDars = document.getElementById('btnDars');
+      const btnAcademic = document.getElementById('btnAcademic');
+      const darsOptions = document.getElementById('darsOptions');
+      const academicOptions = document.getElementById('academicOptions');
+      const input = document.getElementById('questionInput');
+      const orb1 = document.getElementById('orb1');
+
+      if (mode === 'dars') {
+        btnDars.className = 'py-3 rounded-xl font-semibold text-sm transition-all duration-300 bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow-lg';
+        btnAcademic.className = 'py-3 rounded-xl font-semibold text-sm transition-all duration-300 text-slate-400 hover:text-white';
+        darsOptions.classList.remove('hidden');
+        academicOptions.classList.add('hidden');
+        input.placeholder = 'നിങ്ങളുടെ സംശയം ഇവിടെ ചോദിക്കാം... (ഉദാ: വുളൂഇന്റെ ഫർളുകൾ ഏതൊക്കെ?)';
+        orb1.className = 'orb w-80 h-80 bg-emerald-600 top-[-60px] left-[-60px]';
+      } else {
+        btnAcademic.className = 'py-3 rounded-xl font-semibold text-sm transition-all duration-300 bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-lg';
+        btnDars.className = 'py-3 rounded-xl font-semibold text-sm transition-all duration-300 text-slate-400 hover:text-white';
+        darsOptions.classList.add('hidden');
+        academicOptions.classList.remove('hidden');
+        input.placeholder = 'പഠന സംബന്ധമായ ചോദ്യം ചോദിക്കാം... (ഉദാ: What is Sociology? / ഇന്ത്യൻ സ്വാതന്ത്ര്യ സമരം)';
+        orb1.className = 'orb w-80 h-80 bg-cyan-600 top-[-60px] left-[-60px]';
+      }
+    }
+
+    async function askAI() {
+      const question = document.getElementById('questionInput').value.trim();
+      if (!question) {
+        alert('ദയവായി ഒരു ചോദ്യം ടൈപ്പ് ചെയ്യുക.');
+        return;
+      }
+
+      const loadingBox = document.getElementById('loadingBox');
+      const loadingText = document.getElementById('loadingText');
+      const resultBox = document.getElementById('resultBox');
+      const answerContent = document.getElementById('answerContent');
+      const resultBadge = document.getElementById('resultBadge');
+      const askBtn = document.getElementById('askBtn');
+
+      loadingText.textContent = currentMode === 'dars'
+        ? 'മക്തബ ശാമില (shamela.ws) കിതാബുകളിൽ ഇബാറത്ത് പരിശോധിക്കുന്നു...'
+        : 'ഉത്തരം തയ്യാറാക്കുന്നു...';
+
+      loadingBox.classList.remove('hidden');
+      resultBox.classList.add('hidden');
+      askBtn.disabled = true;
+
+      const academicDetails = {
+        level: document.getElementById('classLevel').value,
+        stream: document.getElementById('streamSelect').value,
+        subject: document.getElementById('subjectSelect').value,
+        medium: document.getElementById('mediumSelect').value
+      };
+
+      try {
+        const res = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ mode: currentMode, question, academicDetails })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          throw new Error(data.error || 'എന്തോ തകരാർ സംഭവിച്ചു.');
+        }
+
+        if (currentMode === 'dars') {
+          resultBadge.textContent = '📖 കിതാബ് ഉത്തരം (العربية)';
+          answerContent.className = 'prose-custom font-arabic text-slate-100';
+        } else {
+          resultBadge.textContent = `🎓 അക്കാദമിക് ഉത്തരം (${academicDetails.medium})`;
+          answerContent.className = 'prose-custom text-slate-200 text-sm leading-relaxed';
+        }
+
+        answerContent.innerHTML = marked.parse(data.answer);
+        resultBox.classList.remove('hidden');
+
+      } catch (err) {
+        alert('പിശക്: ' + err.message);
+      } finally {
+        loadingBox.classList.add('hidden');
+        askBtn.disabled = false;
+      }
+    }
+
+    function copyAnswer() {
+      const text = document.getElementById('answerContent').innerText;
+      navigator.clipboard.writeText(text);
+      alert('ഉത്തരം കോപ്പി ചെയ്തു!');
+    }
+
+    // Initialize subjects on load
+    updateSubjects();
+    updateAcademicFields();
+  </script>
+</body>
+</html>
