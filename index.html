@@ -369,5 +369,40 @@
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
+  <!-- Exit Thank You Popup -->
+<div id="exitModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.75); backdrop-filter:blur(6px); z-index:9999; align-items:center; justify-content:center; padding:20px;">
+  <div style="background:#0f172a; border:1px solid rgba(52,211,153,0.3); border-radius:20px; padding:24px; max-width:320px; width:100%; text-align:center; box-shadow:0 10px 30px rgba(0,0,0,0.5);">
+    <div style="font-size:32px; margin-bottom:10px;">🌙</div>
+    <h3 style="color:#34d399; font-size:18px; font-weight:700; margin-bottom:8px;">മുഈൻ ഉപയോഗിച്ചതിന് നന്ദി!</h3>
+    <p style="color:#cbd5e1; font-size:13px; margin-bottom:20px; line-height:1.5;">
+      നിങ്ങളുടെ പഠനയാത്രയ്ക്ക് എല്ലാവിധ ആശംസകളും. ആപ്പിൽ നിന്ന് പുറത്തുപോകണോ?
+    </p>
+    <div style="display:flex; gap:10px; justify-content:center;">
+      <button onclick="stayInApp()" style="flex:1; padding:10px; border-radius:12px; border:1px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.05); color:#f8fafc; font-size:13px; font-weight:600; cursor:pointer;">തുടരുക</button>
+      <button onclick="confirmExit()" style="flex:1; padding:10px; border-radius:12px; border:none; background:#10b981; color:#022c22; font-size:13px; font-weight:700; cursor:pointer;">പുറത്തുപോകുക</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let isExiting = false;
+  window.history.pushState({ page: 'mueen' }, '', '');
+
+  window.addEventListener('popstate', function () {
+    if (!isExiting) {
+      document.getElementById('exitModal').style.display = 'flex';
+    }
+  });
+
+  function stayInApp() {
+    document.getElementById('exitModal').style.display = 'none';
+    window.history.pushState({ page: 'mueen' }, '', '');
+  }
+
+  function confirmExit() {
+    isExiting = true;
+    window.history.back();
+  }
+</script>
 </body>
 </html>
