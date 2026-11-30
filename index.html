@@ -115,11 +115,11 @@
       <label class="block text-xs text-slate-400 mb-2">വിഷയം (الفن) തിരഞ്ഞെടുക്കുക:</label>
       <div class="flex flex-wrap gap-2">
         <button type="button" id="fann-fiqh" onclick="setDarsSubject('fiqh')" class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-white/10 text-slate-300 text-xs font-medium cursor-pointer">الفقه • ഫിഖ്ഹ്</button>
-        <button type="button" id="fann-nahw" onclick="setDarsSubject('nahw')" class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-white/10 text-slate-300 text-xs font-medium cursor-pointer">النحو • നഹ്‌വ്</button>
-        <button type="button" id="fann-sarf" onclick="setDarsSubject('sarf')" class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-white/10 text-slate-300 text-xs font-medium cursor-pointer">الصرف • സ്വറഫ്</button>
+        <button type="button" id="fann-nahw" onclick="setDarsSubject('nahw')" class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-white/10 text-slate-300 text-xs font-medium cursor-pointer">النحو والصرف • നഹ്‌വ് & സ്വറഫ്</button>
         <button type="button" id="fann-tasawwuf" onclick="setDarsSubject('tasawwuf')" class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-white/10 text-slate-300 text-xs font-medium cursor-pointer">التصوف • തസവ്വുഫ്</button>
-        <button type="button" id="fann-tajweed" onclick="setDarsSubject('tajweed')" class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-white/10 text-slate-300 text-xs font-medium cursor-pointer">التجويد • തജ്‌വീദ്</button>
-        <button type="button" id="fann-other" onclick="setDarsSubject('other')" class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-white/10 text-slate-300 text-xs font-medium cursor-pointer">تفسير / حديث / عقيدة</button>
+        <button type="button" id="fann-other" onclick="setDarsSubject('other')" class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-white/10 text-slate-300 text-xs font-medium cursor-pointer">حديث / عقيدة / أصول</button>
+        <span class="px-3 py-1.5 rounded-lg bg-slate-800/50 border border-white/5 text-slate-500 text-xs flex items-center gap-1.5 cursor-not-allowed">التفسير • തഫ്സീർ <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">Coming Soon</span></span>
+        <span class="px-3 py-1.5 rounded-lg bg-slate-800/50 border border-white/5 text-slate-500 text-xs flex items-center gap-1.5 cursor-not-allowed">التجويد • തജ്‌വീദ് <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">Coming Soon</span></span>
       </div>
     </div>
 
@@ -243,7 +243,7 @@ let currentDarsSubject = '';
 
   function setDarsSubject(fann) {
     currentDarsSubject = fann;
-    ['fiqh', 'nahw', 'sarf', 'tasawwuf', 'tajweed', 'other'].forEach(id => {
+    ['fiqh', 'nahw', 'tasawwuf', 'other'].forEach(id => {
       const btn = document.getElementById('fann-' + id);
       if (!btn) return;
       if (id === fann) {
