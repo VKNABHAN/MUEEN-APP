@@ -110,9 +110,23 @@
 
     <!-- Dars Options -->
     <div id="darsOptions" class="mb-5 flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl bg-white/5 border border-white/10">
-      <div class="text-xs text-slate-300">
-        <span class="text-emerald-400 font-semibold">മദ്ഹബ്:</span> ശാഫിഈ (പ്രധാനം) & മറ്റുള്ളവ
+      <div class="w-full space-y-2.5">
+    <div>
+      <label class="block text-xs text-slate-400 mb-2">വിഷയം (الفن) തിരഞ്ഞെടുക്കുക:</label>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" id="fann-fiqh" onclick="setDarsSubject('fiqh')" class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-white/10 text-slate-300 text-xs font-medium cursor-pointer">الفقه • ഫിഖ്ഹ്</button>
+        <button type="button" id="fann-nahw" onclick="setDarsSubject('nahw')" class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-white/10 text-slate-300 text-xs font-medium cursor-pointer">النحو • നഹ്‌വ്</button>
+        <button type="button" id="fann-sarf" onclick="setDarsSubject('sarf')" class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-white/10 text-slate-300 text-xs font-medium cursor-pointer">الصرف • സ്വറഫ്</button>
+        <button type="button" id="fann-tasawwuf" onclick="setDarsSubject('tasawwuf')" class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-white/10 text-slate-300 text-xs font-medium cursor-pointer">التصوف • തസവ്വുഫ്</button>
+        <button type="button" id="fann-tajweed" onclick="setDarsSubject('tajweed')" class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-white/10 text-slate-300 text-xs font-medium cursor-pointer">التجويد • തജ്‌വീദ്</button>
+        <button type="button" id="fann-other" onclick="setDarsSubject('other')" class="px-3 py-1.5 rounded-lg bg-slate-800/80 border border-white/10 text-slate-300 text-xs font-medium cursor-pointer">تفسير / حديث / عقيدة</button>
       </div>
+    </div>
+
+    <div id="fiqhMadhabBox" style="display: none;" class="px-3 py-2 rounded-lg bg-emerald-500/10 border border-emerald-400/20 text-xs text-emerald-200">
+      📚 മദ്ഹബ്: <b>ശാഫിഈ (പ്രധാനം)</b> & മറ്റു മദ്ഹബുകൾ (ആവശ്യാനുസരണം)
+    </div>
+  </div>
       <div class="flex flex-wrap items-center gap-2">
         <button type="button" id="sub-arabic" onclick="setDarsSubMode('arabic')" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold cursor-pointer">
   العربية (Active)
@@ -225,7 +239,24 @@
   <script>
     let currentMode = 'dars';
 let currentDarsSubMode = 'arabic';
+let currentDarsSubject = '';
 
+  function setDarsSubject(fann) {
+    currentDarsSubject = fann;
+    ['fiqh', 'nahw', 'sarf', 'tasawwuf', 'tajweed', 'other'].forEach(id => {
+      const btn = document.getElementById('fann-' + id);
+      if (!btn) return;
+      if (id === fann) {
+        btn.className = 'px-3 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold cursor-pointer';
+      } else {
+        btn.className = 'px-3 py-1.5 rounded-lg bg-slate-800/80 border border-white/10 text-slate-300 text-xs font-medium cursor-pointer';
+      }
+    });
+    const madhabBox = document.getElementById('fiqhMadhabBox');
+    if (madhabBox) {
+      madhabBox.style.display = (fann === 'fiqh') ? 'block' : 'none';
+    }
+  }
   function setDarsSubMode(sub) {
     currentDarsSubMode = sub;
     ['arabic', 'meaning', 'tarkeeb'].forEach(id => {
@@ -327,7 +358,10 @@ let currentDarsSubMode = 'arabic';
         alert('ദയവായി ഒരു ചോദ്യം ടൈപ്പ് ചെയ്യുക.');
         return;
       }
-
+if (currentMode === 'dars' && !currentDarsSubject) {
+    alert('ദയവായി ആദ്യം മുകളിലുള്ള വിഷയങ്ങളിൽ (الفن) ഏതെങ്കിലും ഒന്ന് തിരഞ്ഞെടുക്കുക!');
+    return;
+  }
       const loadingBox = document.getElementById('loadingBox');
       const loadingText = document.getElementById('loadingText');
       const resultBox = document.getElementById('resultBox');
@@ -354,7 +388,7 @@ let currentDarsSubMode = 'arabic';
         const res = await fetch('/api/chat', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ mode: currentMode, darsSubMode: currentDarsSubMode, question, academicDetails })
+          body: JSON.stringify({ mode: currentMode, darsSubMode: currentDarsSubMode, darsSubject: currentDarsSubject, question, academicDetails })
         });
 
         const data = await res.json();
